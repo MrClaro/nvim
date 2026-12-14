@@ -4,15 +4,15 @@ return {
 		dependencies = {
 			{
 				"rcarriga/nvim-dap-ui",
+				lazy = true,
 				dependencies = {
-					"nvim-neotest/nvim-nio",
+					{ "nvim-neotest/nvim-nio", lazy = true },
 				},
 			},
-
-			"jay-babu/mason-nvim-dap.nvim",
-			"mfussenegger/nvim-dap-python",
-			"leoluz/nvim-dap-go",
-			"mxsdev/nvim-dap-vscode-js",
+			{ "jay-babu/mason-nvim-dap.nvim", lazy = true },
+			{ "mfussenegger/nvim-dap-python", lazy = true },
+			{ "leoluz/nvim-dap-go", lazy = true },
+			{ "jbyuki/one-small-step-for-vimkind", lazy = true },
 		},
 
 		keys = require("core.debug.keymaps"),

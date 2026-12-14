@@ -3,24 +3,22 @@ local M = {}
 function M.setup()
 	local dap = require("dap")
 
-	require("dap-vscode-js").setup({
-		debugger_path = vim.fn.stdpath("data") .. "/mason/packages/js-debug-adapter",
-		debugger_cmd = { "js-debug-adapter" },
+	local adapter_cmd = vim.fn.exepath("js-debug-adapter")
+	if adapter_cmd == "" then
+		adapter_cmd = vim.fn.stdpath("data") .. "/mason/bin/js-debug-adapter"
+	end
 
-		node_path = "node",
-
-		log_file_path = vim.fn.stdpath("cache") .. "/dap-vscode-js.log",
-		log_file_level = 0,
-		log_console_level = 0,
-
-		adapters = {
-			"pwa-node",
-			"pwa-chrome",
-			"pwa-msedge",
-			"node-terminal",
-			"pwa-extensionHost",
-		},
-	})
+	for _, adapter_type in ipairs({ "pwa-node", "pwa-chrome" }) do
+		dap.adapters[adapter_type] = {
+			type = "server",
+			host = "localhost",
+			port = "${port}",
+			executable = {
+				command = adapter_cmd,
+				args = { "${port}" },
+			},
+		}
+	end
 
 	for _, language in ipairs({
 		"typescript",

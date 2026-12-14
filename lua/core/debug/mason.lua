@@ -7,6 +7,7 @@ function M.setup()
 			"debugpy",
 			"php-debug-adapter",
 			"codelldb",
+			"delve",
 		},
 		automatic_installation = true,
 		handlers = {},
