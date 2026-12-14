@@ -1,5 +1,13 @@
 return {
 	"goolord/alpha-nvim",
+	lazy = false,
+	keys = {
+		{
+			"<leader>ua",
+			"<cmd>Alpha<cr>",
+			desc = "Open Alpha dashboard",
+		},
+	},
 	dependencies = { "nvim-tree/nvim-web-devicons" },
 	config = function()
 		local alpha = require("alpha")
@@ -32,18 +40,12 @@ return {
 
 		local colors = {
 			"#7f0000",
-			-- "#a30000",
-			-- "#cc0000",
-			-- "#ff0000",
-			-- "#ff3333",
-			-- "#ff6666",
 		}
 
 		local header_hl = {}
 		for i = 1, #ascii_art do
 			local group = "AlphaHeader" .. i
 			vim.api.nvim_set_hl(0, group, { fg = colors[(i - 1) % #colors + 1] })
-
 			table.insert(header_hl, { { group, 0, #ascii_art[i] } })
 		end
 
@@ -67,10 +69,11 @@ return {
 				if choice:find("Files") then
 					require("telescope.builtin").oldfiles()
 				else
-					require("telescope").extensions.projects.projects()
+					Snacks.picker.projects()
 				end
 			end)
 		end
+
 		dashboard.section.buttons.val = {
 			dashboard.button("r", "󰄉  Recents", "<cmd>lua recents_menu()<CR>"),
 			dashboard.button("b", "󰓩  Buffers", "<cmd>Telescope buffers<CR>"),
@@ -80,15 +83,18 @@ return {
 			dashboard.button("p", "󰏖  Plugins", "<cmd>Lazy<CR>"),
 			dashboard.button("q", "󰅚  Quit", "<cmd>qa<CR>"),
 		}
+
 		for _, btn in ipairs(dashboard.section.buttons.val) do
 			btn.opts.hl = "AlphaButtons"
 			btn.opts.hl_shortcut = "AlphaShortcut"
 		end
+
 		dashboard.section.footer.val = "-O Dev De Chapéu-"
 		dashboard.section.footer.opts = {
 			hl = "AlphaFooter",
 			position = "center",
 		}
+
 		dashboard.config.layout = {
 			{ type = "padding", val = 2 },
 			dashboard.section.header,
@@ -97,34 +103,38 @@ return {
 			{ type = "padding", val = 1 },
 			dashboard.section.footer,
 		}
+
 		dashboard.config.opts.noautocmd = true
 		alpha.setup(dashboard.config)
 
-		-- Make sure Alpha is shown when opening Neovim without files
-		vim.api.nvim_create_autocmd("VimEnter", {
-			callback = function()
-				if vim.fn.argc() == 0 then
-					require("alpha").start(true)
+		-- Return to Alpha when closing the last named buffer (without hijacking Oil/Telescope/Lazy or :enew)
+		vim.api.nvim_create_autocmd({ "BufDelete", "BufWipeout" }, {
+			group = vim.api.nvim_create_augroup("UserAlphaOnEmpty", { clear = true }),
+			callback = function(ev)
+				if ev.file == "" or vim.bo[ev.buf].filetype == "alpha" or vim.bo[ev.buf].filetype == "oil" then
+					return
 				end
-			end,
-		})
 
-		vim.api.nvim_create_autocmd({ "BufDelete", "BufEnter" }, {
-			callback = function()
 				vim.schedule(function()
+					local cur = vim.api.nvim_get_current_buf()
+					if
+						not vim.api.nvim_buf_is_valid(cur)
+						or vim.api.nvim_buf_get_name(cur) ~= ""
+						or vim.bo[cur].filetype ~= ""
+						or vim.bo[cur].buftype ~= ""
+						or vim.bo[cur].modified
+					then
+						return
+					end
+
 					local buffers = vim.fn.getbufinfo({ buflisted = 1 })
-
-					if #buffers == 1 then
-						local buf = buffers[1]
-
-						local is_empty = buf.name == ""
-							and vim.bo[buf.bufnr].buftype == ""
-							and not vim.bo[buf.bufnr].modified
-
-						if is_empty then
-							require("alpha").start(true)
+					for _, buf in ipairs(buffers) do
+						if buf.name ~= "" then
+							return
 						end
 					end
+
+					require("alpha").start(false)
 				end)
 			end,
 		})

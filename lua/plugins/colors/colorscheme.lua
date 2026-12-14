@@ -17,7 +17,9 @@ return {
 		vim.api.nvim_create_autocmd("ColorScheme", {
 			group = vim.api.nvim_create_augroup("UserThemeHighlights", { clear = true }),
 			callback = function()
-				require("config.highlights").setup()
+				if vim.g.colors_name == "noirbuddy" then
+					require("config.highlights").setup()
+				end
 			end,
 		})
 	end,

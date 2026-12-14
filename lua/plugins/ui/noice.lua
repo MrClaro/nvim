@@ -4,7 +4,6 @@ return {
 		event = "VeryLazy",
 		dependencies = {
 			"MunifTanjim/nui.nvim",
-			"rcarriga/nvim-notify",
 		},
 		opts = {
 			cmdline = {
@@ -20,8 +19,9 @@ return {
 				enabled = true,
 			},
 
+			-- Handled by Snacks.notifier to avoid duplicate vim.notify hijacking
 			notify = {
-				enabled = true,
+				enabled = false,
 			},
 
 			lsp = {
@@ -53,15 +53,6 @@ return {
 			routes = {
 				{
 					filter = {
-						event = "notify",
-						find = "No information available",
-					},
-					opts = {
-						skip = true,
-					},
-				},
-				{
-					filter = {
 						event = "msg_show",
 						kind = "",
 						find = "written",
@@ -71,16 +62,6 @@ return {
 					},
 				},
 			},
-		},
-	},
-
-	{
-		"rcarriga/nvim-notify",
-		opts = {
-			timeout = 3000,
-			render = "compact",
-			stages = "fade",
-			background_colour = "#000000",
 		},
 	},
 }

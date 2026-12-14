@@ -17,13 +17,11 @@ local function lsp_name()
 end
 
 local function dap_status()
-	local ok, dap = pcall(require, "dap")
-
-	if not ok then
+	if not package.loaded["dap"] then
 		return ""
 	end
 
-	local status = dap.status()
+	local status = package.loaded["dap"].status()
 
 	if status == "" then
 		return ""

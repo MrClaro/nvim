@@ -1,7 +1,6 @@
 return {
 	"b0o/incline.nvim",
 	event = "BufReadPre",
-	priority = 1200,
 	dependencies = {
 		"nvim-tree/nvim-web-devicons",
 	},
@@ -12,7 +11,7 @@ return {
 			hide = {
 				cursorline = false,
 				focused_win = false,
-				only_win = false,
+				only_win = true,
 			},
 			window = {
 				padding = 0,
@@ -44,7 +43,8 @@ return {
 						gui = modified and "bold,italic" or "bold",
 					},
 					" ",
-					guibg = "#363944",
+					guibg = "#111111",
+					guifg = "#ffffff",
 				}
 			end,
 		})

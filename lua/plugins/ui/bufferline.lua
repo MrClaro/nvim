@@ -25,8 +25,12 @@ return {
 			show_close_icon = false,
 			diagnostics = "nvim_lsp",
 			always_show_bufferline = true,
-			close_command = "bdelete! %d",
-			right_mouse_command = "bdelete! %d",
+			close_command = function(n)
+				Snacks.bufdelete(n)
+			end,
+			right_mouse_command = function(n)
+				Snacks.bufdelete(n)
+			end,
 			offsets = {
 				{
 					filetype = "oil",
