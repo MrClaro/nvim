@@ -1,0 +1,173 @@
+{
+	"Angular @for": {
+		"prefix": ["@for", "afor"],
+		"body": [
+			"@for (${1:item} of ${2:items}; track $1.${3:id}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Angular Control Flow @for loop"
+	},
+	"Angular @for with $index": {
+		"prefix": ["@fori", "afori"],
+		"body": [
+			"@for (${1:item} of ${2:items}; track $1.${3:id}; let ${4:i} = \\$index) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Angular Control Flow @for loop with $index"
+	},
+	"Angular @for with @empty": {
+		"prefix": ["@fore", "afore"],
+		"body": [
+			"@for (${1:item} of ${2:items}; track $1.${3:id}) {",
+			"\t$4",
+			"} @empty {",
+			"\t$0",
+			"}"
+		],
+		"description": "Angular Control Flow @for loop with @empty block"
+	},
+	"Angular @empty": {
+		"prefix": ["@empty", "aempty"],
+		"body": [
+			"@empty {",
+			"\t$0",
+			"}"
+		],
+		"description": "Angular Control Flow @empty block"
+	},
+	"Angular @if": {
+		"prefix": ["@if", "aif"],
+		"body": [
+			"@if (${1:condition}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Angular Control Flow @if block"
+	},
+	"Angular @if / @else": {
+		"prefix": ["@ife", "aife"],
+		"body": [
+			"@if (${1:condition}) {",
+			"\t$2",
+			"} @else {",
+			"\t$0",
+			"}"
+		],
+		"description": "Angular Control Flow @if / @else block"
+	},
+	"Angular @if / @else if / @else": {
+		"prefix": ["@ifei", "aifei"],
+		"body": [
+			"@if (${1:condition}) {",
+			"\t$2",
+			"} @else if (${3:otherCondition}) {",
+			"\t$4",
+			"} @else {",
+			"\t$0",
+			"}"
+		],
+		"description": "Angular Control Flow @if / @else if / @else block"
+	},
+	"Angular @else": {
+		"prefix": ["@else", "aelse"],
+		"body": [
+			"@else {",
+			"\t$0",
+			"}"
+		],
+		"description": "Angular Control Flow @else block"
+	},
+	"Angular @else if": {
+		"prefix": ["@elseif", "aelseif"],
+		"body": [
+			"@else if (${1:condition}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Angular Control Flow @else if block"
+	},
+	"Angular @switch": {
+		"prefix": ["@switch", "aswitch"],
+		"body": [
+			"@switch (${1:expression}) {",
+			"\t@case (${2:value}) {",
+			"\t\t$3",
+			"\t}",
+			"\t@default {",
+			"\t\t$0",
+			"\t}",
+			"}"
+		],
+		"description": "Angular Control Flow @switch block"
+	},
+	"Angular @case": {
+		"prefix": ["@case", "acase"],
+		"body": [
+			"@case (${1:value}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Angular Control Flow @case block"
+	},
+	"Angular @defer": {
+		"prefix": ["@defer", "adefer"],
+		"body": [
+			"@defer (on ${1|viewport,idle,interaction,hover,immediate,timer(500ms)|}) {",
+			"\t$0",
+			"}"
+		],
+		"description": "Angular @defer block"
+	},
+	"Angular @defer full": {
+		"prefix": ["@deferf", "adeferf"],
+		"body": [
+			"@defer (on ${1|viewport,idle,interaction,hover,immediate,timer(500ms)|}) {",
+			"\t$2",
+			"} @placeholder (minimum ${3:200ms}) {",
+			"\t$4",
+			"} @loading (after ${5:100ms}; minimum ${6:500ms}) {",
+			"\t$7",
+			"} @error {",
+			"\t$0",
+			"}"
+		],
+		"description": "Angular @defer with @placeholder, @loading and @error"
+	},
+	"Angular @let": {
+		"prefix": ["@let", "alet"],
+		"body": [
+			"@let ${1:name} = ${2:expression};$0"
+		],
+		"description": "Angular template @let local variable"
+	},
+	"Angular interpolation": {
+		"prefix": "ainterp",
+		"body": [
+			"{{ $1 }}$0"
+		],
+		"description": "Angular interpolation {{ }}"
+	},
+	"Angular [class.name]": {
+		"prefix": "aclass",
+		"body": [
+			"[class.${1:active}]=\"${2:condition}\"$0"
+		],
+		"description": "Angular class binding"
+	},
+	"Angular [style.prop]": {
+		"prefix": "astyle",
+		"body": [
+			"[style.${1:property}]=\"${2:value}\"$0"
+		],
+		"description": "Angular style binding"
+	},
+	"Angular (event)": {
+		"prefix": "aevent",
+		"body": [
+			"(${1:click})=\"${2:handler}($3)\"$0"
+		],
+		"description": "Angular event binding"
+	}
+}
