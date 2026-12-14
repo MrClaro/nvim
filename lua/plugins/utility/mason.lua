@@ -1,26 +1,50 @@
 return {
-	"mason-org/mason.nvim",
-	opts = {
-		ensure_installed = {
-			"angular-language-server",
-			"docker-compose-language-service",
-			"dockerfile-language-server",
-			"google-java-format",
-			"hadolint",
-			-- "java-debug-adapter",
-			-- "java-test",
-			-- "jdtls",
-			"json-lsp",
-			"kotlin-language-server",
-			"ktlint",
-			"lua-language-server",
-			"markdown-toc",
-			"markdownlint-cli2",
-			"marksman",
-			"prettierd",
-			"shfmt",
-			"stylua",
-			"codelldb",
+	{
+		"mason-org/mason.nvim",
+		cmd = "Mason",
+		build = ":MasonUpdate",
+		opts = {
+			ui = {
+				border = "rounded",
+				icons = {
+					package_installed = "✓",
+					package_pending = "➜",
+					package_uninstalled = "✗",
+				},
+			},
+		},
+	},
+
+	{
+		"WhoIsSethDaniel/mason-tool-installer.nvim",
+		event = "VeryLazy",
+		dependencies = {
+			"mason-org/mason.nvim",
+		},
+		opts = {
+			ensure_installed = {
+				-- Formatters
+				"prettierd",
+				"prettier",
+				"stylua",
+				"shfmt",
+				"ruff",
+				"google-java-format",
+
+				-- Linters
+				"eslint_d",
+				"checkmake",
+				"hadolint",
+				"ktlint",
+				"markdownlint-cli2",
+
+				-- Debuggers
+				"codelldb",
+				"js-debug-adapter",
+				"debugpy",
+				"php-debug-adapter",
+			},
+			run_on_start = false,
 		},
 	},
 }

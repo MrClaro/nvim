@@ -10,6 +10,8 @@ function M.get_servers()
 				"htmlangular",
 				"typescript.tsx",
 			},
+			root_markers = { "angular.json", "nx.json" },
+			workspace_required = true,
 			on_attach = function(client)
 				-- Angular rename can be noisy/buggy in mixed TS/HTML projects.
 				client.server_capabilities.renameProvider = false
@@ -38,12 +40,16 @@ function M.get_servers()
 		},
 
 		jsonls = {
+			before_init = function(_, new_config)
+				new_config.settings = new_config.settings or {}
+				new_config.settings.json = new_config.settings.json or {}
+				new_config.settings.json.schemas = new_config.settings.json.schemas or {}
+				vim.list_extend(new_config.settings.json.schemas, require("schemastore").json.schemas())
+			end,
 			settings = {
 				json = {
-					schemas = require("schemastore").json.schemas(),
-					validate = {
-						enable = true,
-					},
+					format = { enable = true },
+					validate = { enable = true },
 				},
 			},
 		},
@@ -52,7 +58,13 @@ function M.get_servers()
 		docker_compose_language_service = {},
 		dockerls = {},
 		html = {},
-		kotlin_language_server = {},
+		kotlin_language_server = vim.fn.isdirectory("/usr/lib/jvm/java-21-openjdk") == 1
+				and {
+					cmd_env = {
+						JAVA_HOME = "/usr/lib/jvm/java-21-openjdk",
+					},
+				}
+			or {},
 		marksman = {},
 		pyright = {},
 		tailwindcss = {},
