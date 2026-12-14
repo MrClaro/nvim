@@ -1,44 +1,5 @@
 return {
 	-- ============================================================================
-	-- LazyGit
-	-- ============================================================================
-	{
-		"kdheepak/lazygit.nvim",
-		cmd = {
-			"LazyGit",
-			"LazyGitConfig",
-			"LazyGitCurrentFile",
-			"LazyGitFilter",
-			"LazyGitFilterCurrentFile",
-		},
-		dependencies = {
-			"nvim-lua/plenary.nvim",
-		},
-		keys = {
-			{
-				"<leader>lg",
-				"<cmd>LazyGit<cr>",
-				desc = "LazyGit",
-			},
-			{
-				"<leader>lf",
-				"<cmd>LazyGitFilter<cr>",
-				desc = "LazyGit filter",
-			},
-			{
-				"<leader>lF",
-				"<cmd>LazyGitFilterCurrentFile<cr>",
-				desc = "LazyGit filter current file",
-			},
-			{
-				"<leader>lc",
-				"<cmd>LazyGitConfig<cr>",
-				desc = "LazyGit config",
-			},
-		},
-	},
-
-	-- ============================================================================
 	-- Diffview
 	-- ============================================================================
 	{
@@ -75,6 +36,20 @@ return {
 		},
 		dependencies = {
 			"nvim-lua/plenary.nvim",
+		},
+	},
+
+	-- ============================================================================
+	-- Git Conflict
+	-- ============================================================================
+	{
+		"akinsho/git-conflict.nvim",
+		version = "*",
+		event = "BufReadPre",
+		opts = {
+			default_mappings = true,
+			default_commands = true,
+			disable_diagnostics = false,
 		},
 	},
 
@@ -119,45 +94,21 @@ return {
 		},
 		opts = {
 			signs = {
-				add = {
-					text = "│",
-				},
-				change = {
-					text = "│",
-				},
-				delete = {
-					text = "_",
-				},
-				topdelete = {
-					text = "‾",
-				},
-				changedelete = {
-					text = "~",
-				},
-				untracked = {
-					text = "┆",
-				},
+				add = { text = "│" },
+				change = { text = "│" },
+				delete = { text = "_" },
+				topdelete = { text = "‾" },
+				changedelete = { text = "~" },
+				untracked = { text = "┆" },
 			},
 
 			signs_staged = {
-				add = {
-					text = "┃",
-				},
-				change = {
-					text = "┃",
-				},
-				delete = {
-					text = "_",
-				},
-				topdelete = {
-					text = "‾",
-				},
-				changedelete = {
-					text = "~",
-				},
-				untracked = {
-					text = "┆",
-				},
+				add = { text = "┃" },
+				change = { text = "┃" },
+				delete = { text = "_" },
+				topdelete = { text = "‾" },
+				changedelete = { text = "~" },
+				untracked = { text = "┆" },
 			},
 
 			current_line_blame = false,
@@ -200,7 +151,7 @@ return {
 
 				map("n", "<leader>gb", gs.blame_line, "Git: Blame line")
 				map("n", "<leader>gB", gs.toggle_current_line_blame, "Git: Toggle blame")
-				map("n", "<leader>gd", gs.diffthis, "Git: Diff this")
+				map("n", "<leader>gD", gs.diffthis, "Git: Diff this")
 				map("n", "<leader>gp", gs.preview_hunk, "Git: Preview hunk")
 				map("n", "<leader>gr", gs.reset_hunk, "Git: Reset hunk")
 				map("n", "<leader>gR", gs.reset_buffer, "Git: Reset buffer")
