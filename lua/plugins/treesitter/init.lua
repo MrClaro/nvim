@@ -1,6 +1,6 @@
-	-- ============================================================================
-	-- Treesitter
-	-- ============================================================================
+-- ============================================================================
+-- Treesitter
+-- ============================================================================
 local api = vim.api
 local iter = vim.iter
 local ts = vim.treesitter
@@ -8,17 +8,16 @@ local ts = vim.treesitter
 return {
 	{
 		"nvim-treesitter/nvim-treesitter",
+		lazy = false,
 		build = ":TSUpdate",
-		event = {
-			"BufReadPost",
-			"BufNewFile",
-		},
 		dependencies = {
 			"nvim-treesitter/nvim-treesitter-textobjects",
 		},
 		config = function()
 			---@type string[]
 			local ensure_langs = {
+				"angular",
+				"astro",
 				"bash",
 				"c",
 				"cpp",
@@ -39,9 +38,11 @@ return {
 				"make",
 				"markdown",
 				"markdown_inline",
+				"php",
 				"python",
 				"query",
 				"regex",
+				"ruby",
 				"rust",
 				"scss",
 				"sql",
@@ -55,17 +56,19 @@ return {
 				"yaml",
 			}
 
-			local installed = require("nvim-treesitter").get_installed("parsers")
+			vim.schedule(function()
+				local installed = require("nvim-treesitter").get_installed("parsers")
 
-			local to_install = iter(ensure_langs)
-				:filter(function(parser)
-					return not vim.tbl_contains(installed, parser)
-				end)
-				:totable()
+				local to_install = iter(ensure_langs)
+					:filter(function(parser)
+						return not vim.tbl_contains(installed, parser)
+					end)
+					:totable()
 
-			if #to_install > 0 then
-				require("nvim-treesitter").install(to_install)
-			end
+				if #to_install > 0 then
+					require("nvim-treesitter").install(to_install)
+				end
+			end)
 
 			local filetypes = iter(ensure_langs)
 				:map(function(lang)
@@ -81,10 +84,11 @@ return {
 				pattern = filetypes,
 				callback = function(args)
 					local ok = pcall(vim.treesitter.start, args.buf)
-
 					if not ok then
 						return
 					end
+
+					vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 				end,
 			})
 		end,
@@ -109,23 +113,25 @@ return {
 			on_attach = function(bufnr)
 				local filetype = vim.bo[bufnr].filetype
 
-				if vim.tbl_contains({
-					"help",
-					"lazy",
-					"mason",
-					"Trouble",
-					"trouble",
-					"dashboard",
-					"alpha",
-					"oil",
-					"dapui_scopes",
-					"dapui_breakpoints",
-					"dapui_stacks",
-					"dapui_watches",
-					"dapui_console",
-					"dap-repl",
-					"Avante",
-				}, filetype) then
+				if
+					vim.tbl_contains({
+						"help",
+						"lazy",
+						"mason",
+						"Trouble",
+						"trouble",
+						"dashboard",
+						"alpha",
+						"oil",
+						"dapui_scopes",
+						"dapui_breakpoints",
+						"dapui_stacks",
+						"dapui_watches",
+						"dapui_console",
+						"dap-repl",
+						"Avante",
+					}, filetype)
+				then
 					return false
 				end
 
