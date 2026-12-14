@@ -9,6 +9,12 @@ local opts = {
 	silent = true,
 }
 
+-- Clear Neovim 0.11+ default global gr* LSP mappings so `gr` has no prefix lag
+for _, lhs in ipairs({ "gra", "gri", "grn", "grr", "grt", "grx" }) do
+	pcall(vim.keymap.del, "n", lhs)
+end
+pcall(vim.keymap.del, "x", "gra")
+
 -- =============================================================================
 -- NAVIGATION
 -- =============================================================================
@@ -17,7 +23,6 @@ map("n", "<C-d>", "<C-d>zz", opts)
 map("n", "<C-u>", "<C-u>zz", opts)
 
 map("n", "J", "mzJ`z", opts)
-map("n", "K", "mzK`z", opts)
 
 map("n", "{", "{zz", opts)
 map("n", "}", "}zz", opts)
@@ -29,6 +34,7 @@ map("i", "jj", "<Esc>", opts)
 map("i", "<C-c>", "<Esc>", opts)
 
 map("n", "Q", "<nop>", opts)
+map("n", "<Esc>", "<cmd>nohlsearch<cr>", opts)
 
 -- =============================================================================
 -- YANK / DELETE / PASTE
@@ -36,16 +42,8 @@ map("n", "Q", "<nop>", opts)
 
 map("n", "x", '"_x', opts)
 
-map({ "n", "v" }, "<leader>d", '"_d', {
-	desc = "Delete without yanking",
-})
-
 map({ "n", "v" }, "<leader>D", '"_D', {
 	desc = "Delete line without yanking",
-})
-
-map({ "n", "v" }, "<leader>c", '"_c', {
-	desc = "Change without yanking",
 })
 
 map({ "n", "v" }, "<leader>C", '"_C', {
@@ -64,14 +62,6 @@ map("x", "<leader>p", [["_dP]], {
 	desc = "Paste without replacing register",
 })
 
-map({ "n", "v" }, "<leader>y", [["+y]], {
-	desc = "Yank to system clipboard",
-})
-
-map("n", "<leader>Y", [["+Y]], {
-	desc = "Yank line to system clipboard",
-})
-
 -- =============================================================================
 -- EDITING
 -- =============================================================================
@@ -84,7 +74,7 @@ map("n", "<leader>sn", "<cmd>noautocmd w<cr>", {
 	desc = "Save without formatting",
 })
 
-map("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], {
+map("n", "<leader>rw", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], {
 	desc = "Replace word under cursor",
 })
 
@@ -92,11 +82,14 @@ map("n", "=ap", "ma=ap'a", {
 	desc = "Reindent paragraph",
 })
 
+-- Use remap = true so + / - delegate to dial.nvim's <C-a> / <C-x>
 map("n", "+", "<C-a>", {
+	remap = true,
 	desc = "Increment number",
 })
 
 map("n", "-", "<C-x>", {
+	remap = true,
 	desc = "Decrement number",
 })
 
@@ -112,15 +105,7 @@ map("n", "<M-O>", "O<Esc>^Da", {
 	desc = "Add blank line above",
 })
 
-map("n", "<leader>o", "o<Esc>", {
-	desc = "Add line below",
-})
-
-map("n", "<leader>O", "O<Esc>", {
-	desc = "Add line above",
-})
-
-map("n", "<leader>lw", "<cmd>set wrap!<cr>", {
+map("n", "<leader>vw", "<cmd>set wrap!<cr>", {
 	desc = "Toggle line wrap",
 })
 
@@ -219,22 +204,19 @@ map("n", "<A-p>", "<cmd>lprev<cr>zz", {
 -- BUFFERS
 -- =============================================================================
 
-map("n", "<leader>q", "<cmd>bd<cr>", {
+local function delete_buf()
+	if _G.Snacks and Snacks.bufdelete then
+		Snacks.bufdelete()
+	else
+		vim.cmd("bdelete")
+	end
+end
+
+map("n", "<leader>q", delete_buf, {
 	desc = "Close buffer",
 })
 
-map("n", "<leader>bd", function()
-	local current = vim.api.nvim_get_current_buf()
-	local buffers = vim.fn.getbufinfo({ buflisted = 1 })
-
-	if #buffers <= 1 then
-		vim.cmd("bd!")
-		return
-	end
-
-	vim.cmd("bp")
-	vim.cmd("bd " .. current)
-end, {
+map("n", "<leader>bd", delete_buf, {
 	desc = "Close buffer",
 })
 
@@ -248,9 +230,11 @@ map("n", "<leader>bh", function()
 
 	for _, buf in ipairs(buffers) do
 		if buf.bufnr < current then
-			pcall(function()
-				vim.cmd("bd " .. buf.bufnr)
-			end)
+			if _G.Snacks and Snacks.bufdelete then
+				Snacks.bufdelete(buf.bufnr)
+			else
+				pcall(vim.cmd, "bd " .. buf.bufnr)
+			end
 		end
 	end
 end, {
@@ -263,9 +247,11 @@ map("n", "<leader>bl", function()
 
 	for _, buf in ipairs(buffers) do
 		if buf.bufnr > current then
-			pcall(function()
-				vim.cmd("bd " .. buf.bufnr)
-			end)
+			if _G.Snacks and Snacks.bufdelete then
+				Snacks.bufdelete(buf.bufnr)
+			else
+				pcall(vim.cmd, "bd " .. buf.bufnr)
+			end
 		end
 	end
 end, {
@@ -273,35 +259,16 @@ end, {
 })
 
 map("n", "<leader>bo", function()
-	local current = vim.fn.bufnr("%")
-	local buffers = vim.fn.getbufinfo({ buflisted = 1 })
-
-	for _, buf in ipairs(buffers) do
-		if buf.bufnr ~= current then
-			pcall(function()
-				vim.cmd("bd " .. buf.bufnr)
-			end)
+	if _G.Snacks and Snacks.bufdelete then
+		Snacks.bufdelete.other()
+	else
+		local current = vim.fn.bufnr("%")
+		for _, buf in ipairs(vim.fn.getbufinfo({ buflisted = 1 })) do
+			if buf.bufnr ~= current then
+				pcall(vim.cmd, "bd " .. buf.bufnr)
+			end
 		end
 	end
 end, {
 	desc = "Close all other buffers",
-})
-
--- =============================================================================
--- AI SUGGESTIONS
--- =============================================================================
-vim.keymap.set("i", "<M-;>", function()
-	local ok, suggestion = pcall(require, "copilot.suggestion")
-
-	if not ok then
-		return
-	end
-
-	if suggestion.is_visible() then
-		suggestion.accept()
-	else
-		suggestion.next()
-	end
-end, {
-	desc = "Copilot: show/accept suggestion",
 })

@@ -18,23 +18,19 @@ vim.api.nvim_create_autocmd("LspAttach", {
 			})
 		end
 
-		pcall(vim.keymap.del, "n", "K", { buffer = bufnr })
-		map("n", "K", "mzK`z", "Join lines up")
-
 		map("n", "gd", vim.lsp.buf.definition, "Go to definition")
 		map("n", "gD", vim.lsp.buf.declaration, "Go to declaration")
 		map("n", "gi", vim.lsp.buf.implementation, "Go to implementation")
 		map("n", "gr", vim.lsp.buf.references, "References")
 		map("n", "gt", vim.lsp.buf.type_definition, "Go to type definition")
 
-		map("n", "<A-k>", vim.lsp.buf.hover, "Hover docs")
+		map("n", "K", vim.lsp.buf.hover, "Hover docs")
 		map("n", "<leader>k", vim.lsp.buf.signature_help, "Signature help")
 		map("n", "<leader>rn", vim.lsp.buf.rename, "Rename symbol")
 
-		map("n", "<leader>ca", vim.lsp.buf.code_action, "Code action")
-		map("v", "<leader>ca", vim.lsp.buf.code_action, "Code action")
+		map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "Code action")
 
-		map("n", "<leader>dl", vim.diagnostic.open_float, "Diagnostic float")
+		map("n", "gl", vim.diagnostic.open_float, "Diagnostic float")
 
 		map("n", "<leader>co", function()
 			vim.lsp.buf.code_action({
@@ -62,6 +58,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 			})
 		end, "Previous diagnostic")
 
-		map("n", "<leader>zig", "<cmd>LspRestart<cr>", "Restart LSP")
+		map("n", "<leader>cR", "<cmd>lsp restart<cr>", "Restart LSP")
 	end,
 })

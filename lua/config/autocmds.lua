@@ -17,18 +17,50 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 -- =============================================================================
--- LAZYGIT
+-- FORMATOPTIONS (do not auto-continue comments with o / O)
 -- =============================================================================
 
-vim.api.nvim_create_autocmd("VimEnter", {
-	group = augroup("UserLazyGit", { clear = true }),
-	desc = "Configure LazyGit keymaps after startup",
+vim.api.nvim_create_autocmd("FileType", {
+	group = augroup("UserFormatOptions", { clear = true }),
+	desc = "Disable auto comment continuation on o / O",
 	callback = function()
-		pcall(vim.keymap.del, "n", "<leader>l")
+		vim.opt_local.formatoptions:remove({ "o" })
+	end,
+})
 
-		vim.keymap.set("n", "<leader>lg", "<cmd>LazyGit<cr>", {
-			desc = "LazyGit",
-		})
+-- =============================================================================
+-- RESTORE CURSOR POSITION
+-- =============================================================================
+
+vim.api.nvim_create_autocmd("BufReadPost", {
+	group = augroup("UserLastCursorPosition", { clear = true }),
+	desc = "Restore last cursor position when reopening a file",
+	callback = function(event)
+		local exclude = { "gitcommit", "gitrebase", "help" }
+		local buf = event.buf
+		if vim.tbl_contains(exclude, vim.bo[buf].filetype) or vim.b[buf].user_last_loc then
+			return
+		end
+		vim.b[buf].user_last_loc = true
+		local mark = vim.api.nvim_buf_get_mark(buf, '"')
+		local lcount = vim.api.nvim_buf_line_count(buf)
+		if mark[1] > 0 and mark[1] <= lcount then
+			pcall(vim.api.nvim_win_set_cursor, 0, mark)
+		end
+	end,
+})
+
+-- =============================================================================
+-- AUTO-RESIZE SPLITS
+-- =============================================================================
+
+vim.api.nvim_create_autocmd("VimResized", {
+	group = augroup("UserResizeSplits", { clear = true }),
+	desc = "Equalize splits when terminal window resizes",
+	callback = function()
+		local current_tab = vim.fn.tabpagenr()
+		vim.cmd("tabdo wincmd =")
+		vim.cmd("tabnext " .. current_tab)
 	end,
 })
 
@@ -83,7 +115,7 @@ end, {
 -- =============================================================================
 
 vim.api.nvim_create_autocmd("FileType", {
-	group = vim.api.nvim_create_augroup("UserMarkdownText", { clear = true }),
+	group = augroup("UserMarkdownText", { clear = true }),
 	pattern = {
 		"markdown",
 		"mdx",

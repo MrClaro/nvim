@@ -1,8 +1,6 @@
---- =============================================================================
+-- =============================================================================
 -- OPTIONS
 -- =============================================================================
-
-vim.opt.runtimepath:append(vim.fn.stdpath("data") .. "/site")
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
@@ -23,6 +21,7 @@ vim.opt.signcolumn = "yes"
 vim.opt.colorcolumn = ""
 
 vim.opt.termguicolors = true
+vim.opt.winborder = "rounded"
 vim.opt.pumblend = 0
 vim.opt.winblend = 0
 
@@ -43,7 +42,7 @@ vim.opt.diffopt:append({
 -- =============================================================================
 
 vim.opt.timeout = true
-vim.opt.timeoutlen = 500
+vim.opt.timeoutlen = 300
 vim.opt.ttimeoutlen = 10
 
 vim.opt.mouse = "a"
@@ -99,10 +98,6 @@ vim.opt.smarttab = true
 
 vim.opt.wrap = false
 vim.opt.linebreak = true
-
--- Do not continue comments automatically with "o" / "O".
--- Keeps "r", so comments still continue when pressing Enter in insert mode.
-vim.opt.formatoptions:remove({ "o" })
 
 vim.opt.isfname:append("@-@")
 
