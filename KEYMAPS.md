@@ -2,31 +2,37 @@
 
 | Mode | Key | Description | Command |
 |---|---|---|---|
+| INSERT | `<S-Tab>` | vim.snippet.jump if active, otherwise <S-Tab> | `` |
+| INSERT | `<C-S>` | vim.lsp.buf.signature_help() | `` |
+| INSERT | `<C-W>` | :help i_CTRL-W-default | `<C-G>u<C-W>` |
+| INSERT | `<C-U>` | :help i_CTRL-U-default | `<C-G>u<C-U>` |
+| INSERT | `<Tab>` | vim.snippet.jump if active, otherwise <Tab> | `` |
+| TERMINAL | ` ot` | OpenCode: Toggle | `` |
 | VISUAL | `<Tab>` | vim.snippet.jump if active, otherwise <Tab> | `` |
-| VISUAL | ` de` | DAP: Eval expression | `` |
-| VISUAL | ` rv` | Extract variable | `` |
+| VISUAL | ` ae` | avante: edit | `<Plug>(AvanteEdit)` |
+| VISUAL | ` an` | avante: create new ask | `<Plug>(AvanteAskNew)` |
+| VISUAL | ` az` | avante: toggle Zen Mode | `<Plug>(AvanteZenMode)` |
+| VISUAL | ` aa` | avante: ask | `<Plug>(AvanteAsk)` |
 | VISUAL | ` rf` | Extract function to file | `` |
 | VISUAL | ` re` | Extract function | `` |
 | VISUAL | ` ri` | Inline variable | `` |
-| VISUAL | ` ae` | avante: edit | `` |
-| VISUAL | ` an` | avante: create new ask | `` |
-| VISUAL | ` az` | avante: toggle Zen Mode | `` |
-| VISUAL | ` aa` | avante: ask | `` |
-| VISUAL | ` y` | Yank to system clipboard | `"+y` |
+| VISUAL | ` rv` | Extract variable | `` |
+| VISUAL | ` oo` | OpenCode: Add range | `` |
+| VISUAL | ` os` | OpenCode: Select action | `` |
+| VISUAL | ` oA` | OpenCode: Ask | `` |
+| VISUAL | ` oa` | OpenCode: Ask about this | `` |
+| VISUAL | ` de` | DAP: Eval expression | `` |
 | VISUAL | ` p` | Paste without replacing register | `"_dP` |
 | VISUAL | ` C` | Change line without yanking | `"_C` |
-| VISUAL | ` c` | Change without yanking | `"_c` |
 | VISUAL | ` D` | Delete line without yanking | `"_D` |
-| VISUAL | ` d` | Delete without yanking | `"_d` |
 | VISUAL | `#` | :help v_#-default | `` |
 | VISUAL | `*` | :help v_star-default | `` |
 | VISUAL | `@` | :help v_@-default | `mode() ==# 'V' ? ':normal! @'.getcharstr().'<CR>' : '@'` |
 | VISUAL | `J` | Move selection down | `:m '>+1<CR>gv=gv` |
 | VISUAL | `K` | Move selection up | `:m '<lt>-2<CR>gv=gv` |
 | VISUAL | `Q` | :help v_Q-default | `mode() ==# 'V' ? ':normal! @<C-R>=reg_recorded()<CR><CR>' : 'Q'` |
-| VISUAL | `ZR` | Treesitter search | `` |
 | VISUAL | `Zk` | Flash treesitter | `` |
-| VISUAL | `[N` | Treesitter first | `<Cmd>lua MiniBracketed.treesitter('first')<CR>` |
+| VISUAL | `ZR` | Treesitter search | `` |
 | VISUAL | `[i` | Indent backward | `<Cmd>lua MiniBracketed.indent('backward')<CR>` |
 | VISUAL | `[I` | Indent first | `<Cmd>lua MiniBracketed.indent('first')<CR>` |
 | VISUAL | `[d` | Diagnostic backward | `<Cmd>lua MiniBracketed.diagnostic('backward')<CR>` |
@@ -35,8 +41,8 @@
 | VISUAL | `[X` | Conflict first | `<Cmd>lua MiniBracketed.conflict('first')<CR>` |
 | VISUAL | `[c` | Comment backward | `<Cmd>lua MiniBracketed.comment('backward')<CR>` |
 | VISUAL | `[C` | Comment first | `<Cmd>lua MiniBracketed.comment('first')<CR>` |
+| VISUAL | `[N` | Treesitter first | `<Cmd>lua MiniBracketed.treesitter('first')<CR>` |
 | VISUAL | `[n` | Treesitter backward | `<Cmd>lua MiniBracketed.treesitter('backward')<CR>` |
-| VISUAL | `]N` | Treesitter last | `<Cmd>lua MiniBracketed.treesitter('last')<CR>` |
 | VISUAL | `]i` | Indent forward | `<Cmd>lua MiniBracketed.indent('forward')<CR>` |
 | VISUAL | `]I` | Indent last | `<Cmd>lua MiniBracketed.indent('last')<CR>` |
 | VISUAL | `]d` | Diagnostic forward | `<Cmd>lua MiniBracketed.diagnostic('forward')<CR>` |
@@ -45,13 +51,13 @@
 | VISUAL | `]X` | Conflict last | `<Cmd>lua MiniBracketed.conflict('last')<CR>` |
 | VISUAL | `]c` | Comment forward | `<Cmd>lua MiniBracketed.comment('forward')<CR>` |
 | VISUAL | `]C` | Comment last | `<Cmd>lua MiniBracketed.comment('last')<CR>` |
+| VISUAL | `]N` | Treesitter last | `<Cmd>lua MiniBracketed.treesitter('last')<CR>` |
 | VISUAL | `]n` | Treesitter forward | `<Cmd>lua MiniBracketed.treesitter('forward')<CR>` |
 | VISUAL | `al` | Around last textobject | `` |
 | VISUAL | `a` | Around textobject | `` |
 | VISUAL | `an` | Around next textobject | `` |
 | VISUAL | `g]` | Move to right "around" | `` |
 | VISUAL | `g[` | Move to left "around" | `` |
-| VISUAL | `gra` | vim.lsp.buf.code_action() | `` |
 | VISUAL | `gc` | Toggle comment | `` |
 | VISUAL | `gx` | Opens filepath or URI under cursor with the system handler (file explorer, web browser, …) | `` |
 | VISUAL | `il` | Inside last textobject | `` |
@@ -71,35 +77,30 @@
 | VISUAL | `<M-h>` | Move left | `<Cmd>lua MiniMove.move_selection('left')<CR>` |
 | VISUAL | `<S-Tab>` | vim.snippet.jump if active, otherwise <S-Tab> | `` |
 | VISUAL | `<C-S>` | vim.lsp.buf.signature_help() | `` |
-| INSERT | `<S-Tab>` | vim.snippet.jump if active, otherwise <S-Tab> | `` |
-| INSERT | `<C-S>` | vim.lsp.buf.signature_help() | `` |
-| INSERT | `<C-W>` | :help i_CTRL-W-default | `<C-G>u<C-W>` |
-| INSERT | `<C-U>` | :help i_CTRL-U-default | `<C-G>u<C-U>` |
-| INSERT | `<Tab>` | vim.snippet.jump if active, otherwise <Tab> | `` |
-| VISUAL BLOCK | ` de` | DAP: Eval expression | `` |
-| VISUAL BLOCK | ` rv` | Extract variable | `` |
+| VISUAL BLOCK | ` ae` | avante: edit | `<Plug>(AvanteEdit)` |
+| VISUAL BLOCK | ` an` | avante: create new ask | `<Plug>(AvanteAskNew)` |
+| VISUAL BLOCK | ` az` | avante: toggle Zen Mode | `<Plug>(AvanteZenMode)` |
+| VISUAL BLOCK | ` aa` | avante: ask | `<Plug>(AvanteAsk)` |
 | VISUAL BLOCK | ` rf` | Extract function to file | `` |
 | VISUAL BLOCK | ` re` | Extract function | `` |
 | VISUAL BLOCK | ` ri` | Inline variable | `` |
-| VISUAL BLOCK | ` ae` | avante: edit | `` |
-| VISUAL BLOCK | ` an` | avante: create new ask | `` |
-| VISUAL BLOCK | ` az` | avante: toggle Zen Mode | `` |
-| VISUAL BLOCK | ` aa` | avante: ask | `` |
-| VISUAL BLOCK | ` y` | Yank to system clipboard | `"+y` |
+| VISUAL BLOCK | ` rv` | Extract variable | `` |
+| VISUAL BLOCK | ` oo` | OpenCode: Add range | `` |
+| VISUAL BLOCK | ` os` | OpenCode: Select action | `` |
+| VISUAL BLOCK | ` oA` | OpenCode: Ask | `` |
+| VISUAL BLOCK | ` oa` | OpenCode: Ask about this | `` |
+| VISUAL BLOCK | ` de` | DAP: Eval expression | `` |
 | VISUAL BLOCK | ` p` | Paste without replacing register | `"_dP` |
 | VISUAL BLOCK | ` C` | Change line without yanking | `"_C` |
-| VISUAL BLOCK | ` c` | Change without yanking | `"_c` |
 | VISUAL BLOCK | ` D` | Delete line without yanking | `"_D` |
-| VISUAL BLOCK | ` d` | Delete without yanking | `"_d` |
 | VISUAL BLOCK | `#` | :help v_#-default | `` |
 | VISUAL BLOCK | `*` | :help v_star-default | `` |
 | VISUAL BLOCK | `@` | :help v_@-default | `mode() ==# 'V' ? ':normal! @'.getcharstr().'<CR>' : '@'` |
 | VISUAL BLOCK | `J` | Move selection down | `:m '>+1<CR>gv=gv` |
 | VISUAL BLOCK | `K` | Move selection up | `:m '<lt>-2<CR>gv=gv` |
 | VISUAL BLOCK | `Q` | :help v_Q-default | `mode() ==# 'V' ? ':normal! @<C-R>=reg_recorded()<CR><CR>' : 'Q'` |
-| VISUAL BLOCK | `ZR` | Treesitter search | `` |
 | VISUAL BLOCK | `Zk` | Flash treesitter | `` |
-| VISUAL BLOCK | `[N` | Treesitter first | `<Cmd>lua MiniBracketed.treesitter('first')<CR>` |
+| VISUAL BLOCK | `ZR` | Treesitter search | `` |
 | VISUAL BLOCK | `[i` | Indent backward | `<Cmd>lua MiniBracketed.indent('backward')<CR>` |
 | VISUAL BLOCK | `[I` | Indent first | `<Cmd>lua MiniBracketed.indent('first')<CR>` |
 | VISUAL BLOCK | `[d` | Diagnostic backward | `<Cmd>lua MiniBracketed.diagnostic('backward')<CR>` |
@@ -108,8 +109,8 @@
 | VISUAL BLOCK | `[X` | Conflict first | `<Cmd>lua MiniBracketed.conflict('first')<CR>` |
 | VISUAL BLOCK | `[c` | Comment backward | `<Cmd>lua MiniBracketed.comment('backward')<CR>` |
 | VISUAL BLOCK | `[C` | Comment first | `<Cmd>lua MiniBracketed.comment('first')<CR>` |
+| VISUAL BLOCK | `[N` | Treesitter first | `<Cmd>lua MiniBracketed.treesitter('first')<CR>` |
 | VISUAL BLOCK | `[n` | Treesitter backward | `<Cmd>lua MiniBracketed.treesitter('backward')<CR>` |
-| VISUAL BLOCK | `]N` | Treesitter last | `<Cmd>lua MiniBracketed.treesitter('last')<CR>` |
 | VISUAL BLOCK | `]i` | Indent forward | `<Cmd>lua MiniBracketed.indent('forward')<CR>` |
 | VISUAL BLOCK | `]I` | Indent last | `<Cmd>lua MiniBracketed.indent('last')<CR>` |
 | VISUAL BLOCK | `]d` | Diagnostic forward | `<Cmd>lua MiniBracketed.diagnostic('forward')<CR>` |
@@ -118,13 +119,13 @@
 | VISUAL BLOCK | `]X` | Conflict last | `<Cmd>lua MiniBracketed.conflict('last')<CR>` |
 | VISUAL BLOCK | `]c` | Comment forward | `<Cmd>lua MiniBracketed.comment('forward')<CR>` |
 | VISUAL BLOCK | `]C` | Comment last | `<Cmd>lua MiniBracketed.comment('last')<CR>` |
+| VISUAL BLOCK | `]N` | Treesitter last | `<Cmd>lua MiniBracketed.treesitter('last')<CR>` |
 | VISUAL BLOCK | `]n` | Treesitter forward | `<Cmd>lua MiniBracketed.treesitter('forward')<CR>` |
 | VISUAL BLOCK | `al` | Around last textobject | `` |
 | VISUAL BLOCK | `a` | Around textobject | `` |
 | VISUAL BLOCK | `an` | Around next textobject | `` |
 | VISUAL BLOCK | `g]` | Move to right "around" | `` |
 | VISUAL BLOCK | `g[` | Move to left "around" | `` |
-| VISUAL BLOCK | `gra` | vim.lsp.buf.code_action() | `` |
 | VISUAL BLOCK | `gc` | Toggle comment | `` |
 | VISUAL BLOCK | `gx` | Opens filepath or URI under cursor with the system handler (file explorer, web browser, …) | `` |
 | VISUAL BLOCK | `il` | Inside last textobject | `` |
@@ -143,46 +144,24 @@
 | VISUAL BLOCK | `<M-l>` | Move right | `<Cmd>lua MiniMove.move_selection('right')<CR>` |
 | VISUAL BLOCK | `<M-h>` | Move left | `<Cmd>lua MiniMove.move_selection('left')<CR>` |
 | NORMAL | `<Tab>` | Next buffer | `<Cmd>BufferLineCycleNext<CR>` |
-| NORMAL | ` tf` | Todo Telescope | `<Cmd>TodoTelescope<CR>` |
-| NORMAL | ` td` | Todo Trouble | `<Cmd>TodoTrouble<CR>` |
-| NORMAL | ` ut` | Toggle Treesitter context | `` |
-| NORMAL | ` sl` | Session load | `<Cmd>SessionLoad<CR>` |
-| NORMAL | ` ss` | Session save | `<Cmd>SessionSave<CR>` |
-| NORMAL | ` sd` | Session delete | `<Cmd>SessionDelete<CR>` |
-| NORMAL | ` dC` | DAP: Clear all breakpoints | `` |
-| NORMAL | ` dq` | DAP: Terminate | `` |
-| NORMAL | ` dr` | DAP: Open REPL | `` |
-| NORMAL | ` de` | DAP: Eval expression | `` |
-| NORMAL | ` du` | DAP: Toggle UI | `` |
-| NORMAL | ` dl` | DAP: Log point | `` |
-| NORMAL | ` dB` | DAP: Conditional breakpoint | `` |
-| NORMAL | ` db` | DAP: Toggle breakpoint | `` |
-| NORMAL | ` dsu` | DAP: Step out | `` |
-| NORMAL | ` dsi` | DAP: Step into | `` |
-| NORMAL | ` dso` | DAP: Step over | `` |
-| NORMAL | ` dc` | DAP: Continue | `` |
-| NORMAL | ` ri` | Inline variable | `` |
-| NORMAL | ` rb` | Extract block | `` |
-| NORMAL | ` rB` | Extract block to file | `` |
-| NORMAL | ` rI` | Inline function | `` |
-| NORMAL | ` aB` | avante: add all open buffers | `` |
-| NORMAL | ` am` | avante: select ACP mode | `` |
-| NORMAL | ` aM` | avante: select ACP model | `` |
-| NORMAL | ` ah` | avante: select history | `` |
-| NORMAL | ` a?` | avante: select model | `` |
-| NORMAL | ` aR` | avante: display repo map | `` |
-| NORMAL | ` as` | avante: toggle suggestion | `` |
-| NORMAL | ` aC` | avante: toggle selection | `` |
-| NORMAL | ` ad` | avante: toggle debug | `` |
-| NORMAL | ` at` | avante: toggle | `` |
-| NORMAL | ` af` | avante: focus | `` |
-| NORMAL | ` ar` | avante: refresh | `` |
-| NORMAL | ` aS` | avante: stop | `` |
-| NORMAL | ` an` | avante: create new ask | `` |
-| NORMAL | ` az` | avante: toggle Zen Mode | `` |
-| NORMAL | ` aa` | avante: ask | `` |
-| NORMAL | ` cc` | Convert color | `<Cmd>CccConvert<CR>` |
-| NORMAL | ` cp` | Color picker | `<Cmd>CccPick<CR>` |
+| NORMAL | ` aB` | avante: add all open buffers | `<Plug>(AvanteAddAllBuffers)` |
+| NORMAL | ` am` | avante: select ACP mode | `<Plug>(AvanteSelectACPMode)` |
+| NORMAL | ` aM` | avante: select ACP model | `<Plug>(AvanteSelectACPModel)` |
+| NORMAL | ` ah` | avante: select history | `<Plug>(AvanteSelectHistory)` |
+| NORMAL | ` a?` | avante: select model | `<Plug>(AvanteSelectModel)` |
+| NORMAL | ` aR` | avante: display repo map | `<Plug>(AvanteShowRepoMap)` |
+| NORMAL | ` as` | avante: toggle suggestion | `<Plug>(AvanteToggleSuggestion)` |
+| NORMAL | ` aC` | avante: toggle selection | `<Plug>(AvanteToggleSelection)` |
+| NORMAL | ` ad` | avante: toggle debug | `<Plug>(AvanteToggleDebug)` |
+| NORMAL | ` at` | avante: toggle | `<Plug>(AvanteToggle)` |
+| NORMAL | ` af` | avante: focus | `<Plug>(AvanteFocus)` |
+| NORMAL | ` ar` | avante: refresh | `<Plug>(AvanteRefresh)` |
+| NORMAL | ` aS` | avante: stop | `<Plug>(AvanteStop)` |
+| NORMAL | ` an` | avante: create new ask | `<Plug>(AvanteAskNew)` |
+| NORMAL | ` az` | avante: toggle Zen Mode | `<Plug>(AvanteZenMode)` |
+| NORMAL | ` aa` | avante: ask | `<Plug>(AvanteAsk)` |
+| NORMAL | `  ` | Find files | `` |
+| NORMAL | ` f:` | Command history | `` |
 | NORMAL | ` fc` | Commands | `` |
 | NORMAL | ` fk` | Keymaps | `` |
 | NORMAL | ` fh` | Help tags | `` |
@@ -198,91 +177,129 @@
 | NORMAL | ` fg` | Git files | `` |
 | NORMAL | ` fr` | Recent files | `` |
 | NORMAL | ` ff` | Find files | `` |
-| NORMAL | ` f:` | Command history | `` |
-| NORMAL | `  ` | Find files | `` |
-| NORMAL | ` fp` | Find projects | `<Cmd>Telescope projects<CR>` |
-| NORMAL | ` vi` | Toggle inlay hints | `` |
-| NORMAL | ` vv` | Toggle diagnostic virtual text | `` |
-| NORMAL | ` 5` | Harpoon: File 5 | `` |
-| NORMAL | ` 4` | Harpoon: File 4 | `` |
-| NORMAL | ` 3` | Harpoon: File 3 | `` |
-| NORMAL | ` 2` | Harpoon: File 2 | `` |
-| NORMAL | ` 1` | Harpoon: File 1 | `` |
-| NORMAL | ` hp` | Harpoon: Previous file | `` |
-| NORMAL | ` hn` | Harpoon: Next file | `` |
-| NORMAL | ` hh` | Harpoon: Toggle menu | `` |
-| NORMAL | ` ha` | Harpoon: Add file | `` |
-| NORMAL | ` E` | Oil: Open cwd | `` |
-| NORMAL | ` e` | Oil: Open parent directory | `` |
-| NORMAL | ` cn` | Generate docstring | `` |
-| NORMAL | ` ga` | Git: Advanced search | `` |
-| NORMAL | ` gdo` | Git: Diffview open | `` |
-| NORMAL | ` gdH` | Git: Branch history | `` |
-| NORMAL | ` gdh` | Git: File history | `` |
-| NORMAL | ` gdc` | Git: Diffview close | `` |
 | NORMAL | ` Hi` | HTTP: Inspect request | `` |
 | NORMAL | ` Hc` | HTTP: Copy as cURL | `` |
 | NORMAL | ` Hn` | HTTP: Next request | `` |
 | NORMAL | ` Hp` | HTTP: Previous request | `` |
 | NORMAL | ` Ha` | HTTP: Run all requests | `` |
 | NORMAL | ` Hr` | HTTP: Run request | `` |
-| NORMAL | ` lf` | LazyGit filter | `` |
-| NORMAL | ` lg` | LazyGit | `<Cmd>LazyGit<CR>` |
-| NORMAL | ` lc` | LazyGit config | `` |
-| NORMAL | ` lF` | LazyGit filter current file | `` |
-| NORMAL | ` Fr` | Flutter: Run | `` |
-| NORMAL | ` Fc` | Flutter: Clear log | `` |
-| NORMAL | ` Fl` | Flutter: DevTools | `` |
-| NORMAL | ` Fo` | Flutter: Outline | `` |
+| NORMAL | ` ut` | Toggle Treesitter context | `` |
+| NORMAL | ` tf` | Todo Telescope | `<Cmd>TodoTelescope<CR>` |
+| NORMAL | ` td` | Todo Trouble | `<Cmd>TodoTrouble<CR>` |
+| NORMAL | ` vi` | Toggle inlay hints | `` |
+| NORMAL | ` vv` | Toggle inline diagnostics | `` |
+| NORMAL | ` sl` | Session load | `<Cmd>SessionLoad<CR>` |
+| NORMAL | ` ss` | Session save | `<Cmd>SessionSave<CR>` |
+| NORMAL | ` sd` | Session delete | `<Cmd>SessionDelete<CR>` |
+| NORMAL | ` E` | Oil: Open cwd | `` |
+| NORMAL | ` e` | Oil: Open parent directory | `<Cmd>Oil<CR>` |
+| NORMAL | ` ua` | Open Alpha dashboard | `<Cmd>Alpha<CR>` |
+| NORMAL | ` uN` | Dismiss notifications | `` |
+| NORMAL | ` un` | Notification history | `` |
+| NORMAL | ` z` | Toggle Zen Mode | `` |
+| NORMAL | ` fp` | Find projects | `` |
+| NORMAL | ` lF` | LazyGit log current file | `` |
+| NORMAL | ` lf` | LazyGit log | `` |
+| NORMAL | ` lg` | LazyGit | `` |
+| NORMAL | ` cp` | Color picker | `` |
+| NORMAL | ` cc` | Convert color | `` |
+| NORMAL | ` ga` | Git: Advanced search | `` |
+| NORMAL | ` gdo` | Git: Diffview open | `` |
+| NORMAL | ` gdH` | Git: Branch history | `` |
+| NORMAL | ` gdh` | Git: File history | `` |
+| NORMAL | ` gdc` | Git: Diffview close | `` |
+| NORMAL | ` Ls` | Live Server: Start | `` |
+| NORMAL | ` Lq` | Live Server: Stop | `` |
+| NORMAL | ` mp` | Markdown: Preview | `` |
+| NORMAL | ` uu` | Toggle Undotree | `` |
 | NORMAL | ` Fe` | Flutter: Emulators | `` |
 | NORMAL | ` Fd` | Flutter: Devices | `` |
 | NORMAL | ` FS` | Flutter: Hot restart | `` |
 | NORMAL | ` FR` | Flutter: Hot reload | `` |
 | NORMAL | ` Fq` | Flutter: Quit | `` |
-| NORMAL | ` uH` | Toggle Hardtime | `` |
-| NORMAL | ` Ls` | Live Server: Start | `` |
-| NORMAL | ` Lq` | Live Server: Stop | `` |
-| NORMAL | ` ts` | Symbols | `` |
-| NORMAL | ` tl` | LSP references/definitions | `` |
-| NORMAL | ` tx` | Diagnostics | `` |
-| NORMAL | ` tX` | Buffer diagnostics | `` |
-| NORMAL | ` tL` | Location list | `` |
-| NORMAL | ` tQ` | Quickfix list | `` |
+| NORMAL | ` Fr` | Flutter: Run | `` |
+| NORMAL | ` Fc` | Flutter: Clear log | `` |
+| NORMAL | ` Fl` | Flutter: DevTools | `` |
+| NORMAL | ` Fo` | Flutter: Outline | `` |
 | NORMAL | ` uw` | Suda: Write as sudo | `` |
 | NORMAL | ` ur` | Suda: Read as sudo | `` |
-| NORMAL | ` cs` | Symbols outline | `` |
-| NORMAL | ` sw` | Search current word | `` |
+| NORMAL | ` cn` | Generate docstring | `` |
 | NORMAL | ` sr` | Search and replace | `` |
-| NORMAL | ` z` | Toggle Zen Mode | `` |
-| NORMAL | ` u` | Toggle Undotree | `` |
+| NORMAL | ` sw` | Search current word | `` |
+| NORMAL | ` Tf` | Test: Run file | `` |
+| NORMAL | ` Tt` | Test: Run nearest | `` |
+| NORMAL | ` TS` | Test: Stop | `` |
+| NORMAL | ` Tw` | Test: Watch file | `` |
+| NORMAL | ` TO` | Test: Toggle output panel | `` |
+| NORMAL | ` To` | Test: Show output | `` |
+| NORMAL | ` Ts` | Test: Toggle summary | `` |
+| NORMAL | ` Td` | Test: Debug nearest | `` |
+| NORMAL | ` Ta` | Test: Run all | `` |
+| NORMAL | ` Ot` | Overseer: Toggle task list | `` |
+| NORMAL | ` Or` | Overseer: Run task | `` |
+| NORMAL | ` Ob` | Overseer: Build task | `` |
+| NORMAL | ` Oa` | Overseer: Task action | `` |
+| NORMAL | ` ts` | Symbols | `` |
+| NORMAL | ` tX` | Buffer diagnostics | `` |
+| NORMAL | ` tx` | Diagnostics | `` |
+| NORMAL | ` tQ` | Quickfix list | `` |
+| NORMAL | ` tL` | Location list | `` |
+| NORMAL | ` tl` | LSP references/definitions | `` |
+| NORMAL | ` uH` | Toggle Hardtime | `` |
+| NORMAL | ` 1` | Harpoon: File 1 | `` |
+| NORMAL | ` hp` | Harpoon: Previous file | `` |
+| NORMAL | ` hn` | Harpoon: Next file | `` |
+| NORMAL | ` hh` | Harpoon: Toggle menu | `` |
+| NORMAL | ` ha` | Harpoon: Add file | `` |
+| NORMAL | ` 5` | Harpoon: File 5 | `` |
+| NORMAL | ` 4` | Harpoon: File 4 | `` |
+| NORMAL | ` 3` | Harpoon: File 3 | `` |
+| NORMAL | ` 2` | Harpoon: File 2 | `` |
+| NORMAL | ` rB` | Extract block to file | `` |
+| NORMAL | ` rb` | Extract block | `` |
+| NORMAL | ` rI` | Inline function | `` |
+| NORMAL | ` ri` | Inline variable | `` |
+| NORMAL | ` od` | OpenCode: Scroll down | `` |
+| NORMAL | ` ou` | OpenCode: Scroll up | `` |
+| NORMAL | ` ol` | OpenCode: Add line | `` |
+| NORMAL | ` oo` | OpenCode: Add range | `` |
+| NORMAL | ` ot` | OpenCode: Toggle | `` |
+| NORMAL | ` os` | OpenCode: Select action | `` |
+| NORMAL | ` oA` | OpenCode: Ask | `` |
+| NORMAL | ` oa` | OpenCode: Ask about this | `` |
+| NORMAL | ` dsu` | DAP: Step out | `` |
+| NORMAL | ` dsi` | DAP: Step into | `` |
+| NORMAL | ` dso` | DAP: Step over | `` |
+| NORMAL | ` dc` | DAP: Continue | `` |
+| NORMAL | ` dC` | DAP: Clear all breakpoints | `` |
+| NORMAL | ` dq` | DAP: Terminate | `` |
+| NORMAL | ` dr` | DAP: Open REPL | `` |
+| NORMAL | ` de` | DAP: Eval expression | `` |
+| NORMAL | ` du` | DAP: Toggle UI | `` |
+| NORMAL | ` dl` | DAP: Log point | `` |
+| NORMAL | ` dB` | DAP: Conditional breakpoint | `` |
+| NORMAL | ` db` | DAP: Toggle breakpoint | `` |
 | NORMAL | ` cf` | Format buffer | `` |
-| NORMAL | ` mp` | Markdown: Preview | `` |
 | NORMAL | ` bo` | Close all other buffers | `` |
 | NORMAL | ` bl` | Close buffers to the right | `` |
 | NORMAL | ` bh` | Close buffers to the left | `` |
 | NORMAL | ` bn` | New buffer | `<Cmd>enew<CR>` |
 | NORMAL | ` bd` | Close buffer | `` |
-| NORMAL | ` q` | Close buffer | `<Cmd>bd<CR>` |
+| NORMAL | ` q` | Close buffer | `` |
 | NORMAL | ` wl` | Move to right window | `<C-W>l` |
 | NORMAL | ` wk` | Move to upper window | `<C-W>k` |
 | NORMAL | ` wj` | Move to lower window | `<C-W>j` |
 | NORMAL | ` wh` | Move to left window | `<C-W>h` |
 | NORMAL | ` cS` | Source current file | `<Cmd>source %<CR>` |
 | NORMAL | ` x` | chmod +x current file | `<Cmd>silent !chmod +x %<CR>` |
-| NORMAL | ` lw` | Toggle line wrap | `<Cmd>set wrap!<CR>` |
-| NORMAL | ` O` | Add line above | `O<Esc>` |
-| NORMAL | ` o` | Add line below | `o<Esc>` |
+| NORMAL | ` vw` | Toggle line wrap | `<Cmd>set wrap!<CR>` |
 | NORMAL | ` va` | Select all | `ggVG` |
-| NORMAL | ` s` | Replace word under cursor | `:%s/\<lt><C-R><C-W>\>/<C-R><C-W>/gI<Left><Left><Left>` |
+| NORMAL | ` rw` | Replace word under cursor | `:%s/\<lt><C-R><C-W>\>/<C-R><C-W>/gI<Left><Left><Left>` |
 | NORMAL | ` sn` | Save without formatting | `<Cmd>noautocmd w<CR>` |
-| NORMAL | ` Y` | Yank line to system clipboard | `"+Y` |
-| NORMAL | ` y` | Yank to system clipboard | `"+y` |
 | NORMAL | ` P` | Paste before from yank register | `"0P` |
 | NORMAL | ` p` | Paste from yank register | `"0p` |
 | NORMAL | ` C` | Change line without yanking | `"_C` |
-| NORMAL | ` c` | Change without yanking | `"_c` |
 | NORMAL | ` D` | Delete line without yanking | `"_D` |
-| NORMAL | ` d` | Delete without yanking | `"_d` |
 | NORMAL | `&` | :help &-default | `:&&<CR>` |
 | NORMAL | `+` | Increment number | `<C-A>` |
 | NORMAL | `-` | Decrement number | `<C-X>` |
@@ -354,12 +371,6 @@
 | NORMAL | `g<C-A>` | Increment sequence | `` |
 | NORMAL | `g<C-X>` | Decrement sequence | `` |
 | NORMAL | `gO` | vim.lsp.buf.document_symbol() | `` |
-| NORMAL | `grt` | vim.lsp.buf.type_definition() | `` |
-| NORMAL | `gri` | vim.lsp.buf.implementation() | `` |
-| NORMAL | `grr` | vim.lsp.buf.references() | `` |
-| NORMAL | `grx` | vim.lsp.codelens.run() | `` |
-| NORMAL | `gra` | vim.lsp.buf.code_action() | `` |
-| NORMAL | `grn` | vim.lsp.buf.rename() | `` |
 | NORMAL | `gcc` | Toggle comment line | `` |
 | NORMAL | `gc` | Toggle comment | `` |
 | NORMAL | `gx` | Opens filepath or URI under cursor with the system handler (file explorer, web browser, …) | `` |
@@ -381,9 +392,9 @@
 | NORMAL | `sa` | Add surrounding | `` |
 | NORMAL | `sv` | Vertical split | `<Cmd>vsplit<CR>` |
 | NORMAL | `ss` | Horizontal split | `<Cmd>split<CR>` |
-| NORMAL | `zM` | Close all folds | `` |
-| NORMAL | `zR` | Open all folds | `` |
 | NORMAL | `zk` | Flash jump | `` |
+| NORMAL | `zR` | Open all folds | `` |
+| NORMAL | `zM` | Close all folds | `` |
 | NORMAL | `<S-Tab>` | Previous buffer | `<Cmd>BufferLineCyclePrev<CR>` |
 | NORMAL | `<M-k>` | Move line up | `<Cmd>lua MiniMove.move_line('up')<CR>` |
 | NORMAL | `<M-j>` | Move line down | `<Cmd>lua MiniMove.move_line('down')<CR>` |
