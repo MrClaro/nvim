@@ -87,37 +87,9 @@ return {
 		},
 		keys = {
 			{
-				"<leader>u",
+				"<leader>uu",
 				"<cmd>UndotreeToggle<cr>",
 				desc = "Toggle Undotree",
-			},
-		},
-	},
-
-	-- ============================================================================
-	-- Zen Mode
-	-- ============================================================================
-	{
-		"folke/zen-mode.nvim",
-		cmd = {
-			"ZenMode",
-		},
-		keys = {
-			{
-				"<leader>z",
-				"<cmd>ZenMode<cr>",
-				desc = "Toggle Zen Mode",
-			},
-		},
-		opts = {
-			window = {
-				width = 0.85,
-				options = {
-					signcolumn = "no",
-					number = false,
-					relativenumber = false,
-					cursorline = false,
-				},
 			},
 		},
 	},

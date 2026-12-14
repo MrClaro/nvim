@@ -1,6 +1,6 @@
 return {
 	"olimorris/persisted.nvim",
-	event = "BufReadPre",
+	lazy = false,
 	keys = {
 		{
 			"<leader>ss",
@@ -24,6 +24,16 @@ return {
 		use_git_branch = true,
 		autosave = true,
 		autoload = true,
+
+		should_save = function()
+			-- Do not save empty/dashboard-only sessions
+			for _, buf in ipairs(vim.fn.getbufinfo({ buflisted = 1 })) do
+				if buf.name ~= "" and vim.bo[buf.bufnr].buftype == "" then
+					return true
+				end
+			end
+			return false
+		end,
 
 		on_autoload_no_session = function()
 			pcall(function()

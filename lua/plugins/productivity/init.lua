@@ -17,41 +17,7 @@ return {
 			},
 		},
 		opts = {
-			snippet_engine = "luasnip",
-		},
-	},
-
-	-- ============================================================================
-	-- Mini Bracketed
-	-- ============================================================================
-	{
-		"nvim-mini/mini.bracketed",
-		event = "BufReadPost",
-		opts = {
-			file = {
-				suffix = "",
-			},
-			window = {
-				suffix = "",
-			},
-			quickfix = {
-				suffix = "",
-			},
-			yank = {
-				suffix = "",
-			},
-			treesitter = {
-				suffix = "n",
-			},
-			diagnostic = {
-				suffix = "d",
-			},
-			buffer = {
-				suffix = "b",
-			},
-			comment = {
-				suffix = "c",
-			},
+			snippet_engine = "nvim",
 		},
 	},
 
@@ -106,28 +72,13 @@ return {
 					augend.constant.alias.bool,
 					augend.semver.alias.semver,
 					augend.constant.new({
-						elements = {
-							"let",
-							"const",
-						},
+						elements = { "let", "const" },
 					}),
 					augend.constant.new({
-						elements = {
-							"true",
-							"false",
-						},
+						elements = { "Some", "None" },
 					}),
 					augend.constant.new({
-						elements = {
-							"Some",
-							"None",
-						},
-					}),
-					augend.constant.new({
-						elements = {
-							"Ok",
-							"Err",
-						},
+						elements = { "Ok", "Err" },
 					}),
 				},
 			})
@@ -135,36 +86,10 @@ return {
 	},
 
 	-- ============================================================================
-	-- Symbols Outline
-	-- ============================================================================
-	{
-		"simrat39/symbols-outline.nvim",
-		cmd = {
-			"SymbolsOutline",
-		},
-		keys = {
-			{
-				"<leader>cs",
-				"<cmd>SymbolsOutline<cr>",
-				desc = "Symbols outline",
-			},
-		},
-		opts = {
-			position = "right",
-			width = 35,
-			auto_close = false,
-			show_numbers = false,
-			show_relative_numbers = false,
-			wrap = false,
-		},
-	},
-
-	-- ============================================================================
 	-- Refactoring
 	-- ============================================================================
 	{
 		"ThePrimeagen/refactoring.nvim",
-		event = "VeryLazy",
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			"nvim-treesitter/nvim-treesitter",

@@ -30,62 +30,77 @@ return {
 			},
 		},
 	},
-	config = function()
+	init = function()
 		---@type opencode.Opts
 		vim.g.opencode_opts = {}
-
 		vim.o.autoread = true
-
-		vim.keymap.set({ "n", "x" }, "<leader>oa", function()
-			require("opencode").ask("@this: ", {
-				submit = true,
-			})
-		end, {
-			desc = "OpenCode: Ask about this",
-		})
-
-		vim.keymap.set({ "n", "x" }, "<leader>oA", function()
-			require("opencode").ask()
-		end, {
-			desc = "OpenCode: Ask",
-		})
-
-		vim.keymap.set({ "n", "x" }, "<leader>os", function()
-			require("opencode").select()
-		end, {
-			desc = "OpenCode: Select action",
-		})
-
-		vim.keymap.set({ "n", "t" }, "<leader>ot", function()
-			require("opencode").toggle()
-		end, {
-			desc = "OpenCode: Toggle",
-		})
-
-		vim.keymap.set({ "n", "x" }, "<leader>oo", function()
-			return require("opencode").operator("@this ")
-		end, {
-			desc = "OpenCode: Add range",
-			expr = true,
-		})
-
-		vim.keymap.set("n", "<leader>ol", function()
-			return require("opencode").operator("@this ") .. "_"
-		end, {
-			desc = "OpenCode: Add line",
-			expr = true,
-		})
-
-		vim.keymap.set("n", "<leader>ou", function()
-			require("opencode").command("session.half.page.up")
-		end, {
-			desc = "OpenCode: Scroll up",
-		})
-
-		vim.keymap.set("n", "<leader>od", function()
-			require("opencode").command("session.half.page.down")
-		end, {
-			desc = "OpenCode: Scroll down",
-		})
 	end,
+	keys = {
+		{
+			"<leader>oa",
+			function()
+				require("opencode").ask("@this: ", { submit = true })
+			end,
+			mode = { "n", "x" },
+			desc = "OpenCode: Ask about this",
+		},
+		{
+			"<leader>oA",
+			function()
+				require("opencode").ask()
+			end,
+			mode = { "n", "x" },
+			desc = "OpenCode: Ask",
+		},
+		{
+			"<leader>os",
+			function()
+				require("opencode").select()
+			end,
+			mode = { "n", "x" },
+			desc = "OpenCode: Select action",
+		},
+		{
+			"<leader>ot",
+			function()
+				require("opencode").toggle()
+			end,
+			mode = { "n", "t" },
+			desc = "OpenCode: Toggle",
+		},
+		{
+			"<leader>oo",
+			function()
+				return require("opencode").operator("@this ")
+			end,
+			mode = { "n", "x" },
+			expr = true,
+			desc = "OpenCode: Add range",
+		},
+		{
+			"<leader>ol",
+			function()
+				return require("opencode").operator("@this ") .. "_"
+			end,
+			mode = "n",
+			expr = true,
+			desc = "OpenCode: Add line",
+		},
+		{
+			"<leader>ou",
+			function()
+				require("opencode").command("session.half.page.up")
+			end,
+			mode = "n",
+			desc = "OpenCode: Scroll up",
+		},
+		{
+			"<leader>od",
+			function()
+				require("opencode").command("session.half.page.down")
+			end,
+			mode = "n",
+			desc = "OpenCode: Scroll down",
+		},
+	},
 }

@@ -3,9 +3,7 @@ return {
 	event = "VeryLazy",
 	version = false,
 	build = vim.fn.has("win32") ~= 0 and "powershell -ExecutionPolicy Bypass -File Build.ps1 -BuildFromSource false"
-		or "LUA_VERSION=luajit bash ./build.sh https://github.com/avante-corp/avante.nvim.git",
-	---@module "avante"
-	---@type avante.Config
+		or "make",
 	opts = {
 		instructions_file = "avante.md",
 
@@ -14,7 +12,7 @@ return {
 		providers = {
 			claude = {
 				endpoint = "https://api.anthropic.com",
-				model = "claude-sonnet-4-20250514",
+				model = "claude-sonnet-4-6",
 				timeout = 30000,
 				extra_request_body = {
 					temperature = 0.75,
@@ -44,7 +42,6 @@ return {
 		windows = {
 			position = "right",
 			width = 35,
-			wrap = true,
 		},
 
 		mappings = {
@@ -79,23 +76,9 @@ return {
 		"MunifTanjim/nui.nvim",
 		"nvim-telescope/telescope.nvim",
 		"saghen/blink.cmp",
-		"stevearc/dressing.nvim",
 		"folke/snacks.nvim",
 		"nvim-tree/nvim-web-devicons",
-
-		-- {
-		-- 	"HakonHarnes/img-clip.nvim",
-		-- 	event = "VeryLazy",
-		-- 	opts = {
-		-- 		default = {
-		-- 			embed_image_as_base64 = false,
-		-- 			prompt_for_file_name = false,
-		-- 			drag_and_drop = {
-		-- 				insert_mode = true,
-		-- 			},
-		-- 			use_absolute_path = true,
-		-- 		},
-		-- 	},
-		-- },
+		"ColinKennedy/mega.cmdparse",
+		"ColinKennedy/mega.logging",
 	},
 }
