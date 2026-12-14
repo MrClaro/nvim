@@ -69,35 +69,8 @@ return {
 		end,
 
 		formatters = {
-			prettierd = {
-				command = vim.fn.stdpath("data") .. "/mason/bin/prettierd",
-			},
-
-			prettier = {
-				command = vim.fn.stdpath("data") .. "/mason/bin/prettier",
-			},
-
-			stylua = {
-				command = vim.fn.stdpath("data") .. "/mason/bin/stylua",
-			},
-
 			shfmt = {
-				command = vim.fn.stdpath("data") .. "/mason/bin/shfmt",
-				args = { "-i", "2", "-ci" },
-			},
-
-			ruff_format = {
-				command = vim.fn.stdpath("data") .. "/mason/bin/ruff",
-				args = { "format", "-" },
-				stdin = true,
-			},
-
-			rustfmt = {
-				command = "rustfmt",
-			},
-
-			fish_indent = {
-				command = "fish_indent",
+				prepend_args = { "-i", "2", "-ci" },
 			},
 		},
 	},

@@ -3,9 +3,7 @@ return {
 	dependencies = {
 		"nvim-tree/nvim-web-devicons",
 	},
-	cmd = {
-		"Oil",
-	},
+	lazy = false,
 	keys = {
 		{
 			"<leader>e",
