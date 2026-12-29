@@ -8,6 +8,7 @@ return {
 		"nvim-neotest/neotest-jest",
 		"nvim-neotest/neotest-python",
 		"fredrikaverpil/neotest-golang",
+		"olimorris/neotest-phpunit",
 	},
 	keys = {
 		{
@@ -84,6 +85,7 @@ return {
 				dap = { justMyCode = false },
 			}),
 			require("neotest-golang"),
+			require("neotest-phpunit"),
 		}
 
 		local ok_rust, rust_adapter = pcall(require, "rustaceanvim.neotest")
