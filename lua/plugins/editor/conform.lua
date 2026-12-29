@@ -35,6 +35,7 @@ return {
 			json = { "prettierd", "prettier", stop_after_first = true },
 			jsonc = { "prettierd", "prettier", stop_after_first = true },
 			yaml = { "prettierd", "prettier", stop_after_first = true },
+			["yaml.docker-compose"] = { "prettierd", "prettier", stop_after_first = true },
 			markdown = { "prettierd", "prettier", stop_after_first = true },
 
 			lua = { "stylua" },
@@ -44,9 +45,14 @@ return {
 			zsh = { "shfmt" },
 			fish = { "fish_indent" },
 
-			python = { "ruff_format" },
-
+			go = { "goimports", "gofumpt" },
+			php = { "pint", "php_cs_fixer", stop_after_first = true },
+			python = { "ruff_organize_imports", "ruff_format" },
 			rust = { "rustfmt" },
+			sql = { "sql_formatter" },
+			mysql = { "sql_formatter" },
+			plsql = { "sql_formatter" },
+			toml = { "tombi" },
 
 			kotlin = { lsp_format = "prefer" },
 			java = { lsp_format = "prefer" },
@@ -71,6 +77,16 @@ return {
 		formatters = {
 			shfmt = {
 				prepend_args = { "-i", "2", "-ci" },
+			},
+			pint = {
+				condition = function()
+					return vim.fn.executable("php") == 1
+				end,
+			},
+			php_cs_fixer = {
+				condition = function()
+					return vim.fn.executable("php") == 1
+				end,
 			},
 		},
 	},

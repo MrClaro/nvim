@@ -10,9 +10,14 @@ return {
 			javascriptreact = { "eslint_d" },
 			typescriptreact = { "eslint_d" },
 			dockerfile = { "hadolint" },
+			go = { "golangcilint" },
 			kotlin = { "ktlint" },
 			make = { "checkmake" },
 			markdown = { "markdownlint-cli2" },
+			php = { "phpcs", "phpstan" },
+			sh = { "shellcheck" },
+			bash = { "shellcheck" },
+			sql = { "sqlfluff" },
 		}
 
 		local eslint_configs = {
@@ -30,10 +35,26 @@ return {
 			"eslint.config.cts",
 		}
 
-		local function has_eslint_config(bufnr)
+		local phpcs_configs = {
+			"phpcs.xml",
+			"phpcs.xml.dist",
+			".phpcs.xml",
+			".phpcs.xml.dist",
+		}
+
+		local function has_config(bufnr, configs)
 			local name = vim.api.nvim_buf_get_name(bufnr)
 			local dir = name ~= "" and vim.fs.dirname(name) or vim.fn.getcwd()
-			return vim.fs.find(eslint_configs, { path = dir, upward = true })[1] ~= nil
+			return vim.fs.find(configs, { path = dir, upward = true })[1] ~= nil
+		end
+
+		local function resolve_linter_cmd(name)
+			local linter = lint.linters[name]
+			local cmd = linter and linter.cmd or name
+			if type(cmd) == "function" then
+				cmd = cmd()
+			end
+			return cmd
 		end
 
 		local group = vim.api.nvim_create_augroup("UserNvimLint", { clear = true })
@@ -52,12 +73,30 @@ return {
 
 				local active = {}
 				for _, name in ipairs(names) do
-					if name == "eslint_d" then
-						if has_eslint_config(args.buf) and vim.fn.executable("eslint_d") == 1 then
+					local cmd = resolve_linter_cmd(name)
+					if cmd and vim.fn.executable(cmd) == 1 then
+						if name == "eslint_d" then
+							if has_config(args.buf, eslint_configs) then
+								table.insert(active, name)
+							end
+						elseif name == "phpcs" then
+							if vim.fn.executable("php") == 1 and has_config(args.buf, phpcs_configs) then
+								table.insert(active, name)
+							end
+						elseif name == "phpstan" then
+							if vim.fn.executable("php") == 1 then
+								table.insert(active, name)
+							end
+						elseif name == "sqlfluff" then
+							if has_config(args.buf, { ".sqlfluff" }) then
+								lint.linters.sqlfluff.args = { "lint", "--format=json", "-" }
+							else
+								lint.linters.sqlfluff.args = { "lint", "--format=json", "--dialect=ansi", "-" }
+							end
+							table.insert(active, name)
+						else
 							table.insert(active, name)
 						end
-					elseif vim.fn.executable(name) == 1 then
-						table.insert(active, name)
 					end
 				end
 
