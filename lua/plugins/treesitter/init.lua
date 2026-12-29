@@ -27,10 +27,15 @@ return {
 				"dockerfile",
 				"go",
 				"gomod",
+				"gosum",
+				"gotmpl",
+				"gowork",
 				"html",
 				"http",
 				"java",
+				"javadoc",
 				"javascript",
+				"jsdoc",
 				"json",
 				"kotlin",
 				"lua",
@@ -39,6 +44,7 @@ return {
 				"markdown",
 				"markdown_inline",
 				"php",
+				"phpdoc",
 				"python",
 				"query",
 				"regex",
@@ -69,6 +75,8 @@ return {
 					require("nvim-treesitter").install(to_install)
 				end
 			end)
+
+			ts.language.register("yaml", "yaml.docker-compose")
 
 			local filetypes = iter(ensure_langs)
 				:map(function(lang)
