@@ -1,6 +1,6 @@
 # MrClaro Neovim Setup
 
-A modern, modular and productivity-focused Neovim configuration built around **Lazy.nvim**, with strong support for **Rust**, **Java**, **TypeScript/JavaScript**, **Flutter/Dart**, **Git workflows**, **debugging**, **AI-assisted development**, and a clean terminal-first editing experience.
+A modern, modular and productivity-focused Neovim configuration built around **Lazy.nvim**, with strong native support for **Rust**, **Go**, **Python**, **PHP**, **Java**, **TypeScript/JavaScript/Angular**, **Docker**, **SQL**, **Flutter/Dart**, **Git workflows**, **debugging**, **AI-assisted development**, and a clean terminal-first editing experience.
 
 This setup is designed for developers who want a fast, keyboard-driven IDE inside Neovim without losing the simplicity and composability of the editor.
 
@@ -286,7 +286,7 @@ Used for syntax highlighting, indentation, code context, and structural textobje
 
 ### Productivity & Testing
 
-- `neotest` (`neotest-vitest`, `neotest-jest`, `neotest-python`, `neotest-golang`, `rustaceanvim.neotest`)
+- `neotest` (`neotest-vitest`, `neotest-jest`, `neotest-python`, `neotest-golang`, `neotest-phpunit`, `rustaceanvim.neotest`)
 - `overseer.nvim`
 - `neogen`
 - `refactoring.nvim`
@@ -379,11 +379,38 @@ Features:
 
 ### Python
 
-Python debugging is provided by `debugpy`, with formatting through `ruff`.
+- `pyright` (type checking, hover, navigation) + `ruff` LSP (fast linting and code actions)
+- Formatting via `ruff_organize_imports` and `ruff_format`
+- Debugging via `debugpy` (`nvim-dap-python`)
+- Testing via `neotest-python`
 
 ### Go
 
-Go debugging is available through `nvim-dap-go`.
+- `gopls` with `gofumpt`, `staticcheck`, analyses, codelenses, and inlay hints
+- Formatting via `goimports` + `gofumpt`
+- Linting via `golangci-lint`
+- Debugging via `delve` (`nvim-dap-go`)
+- Testing via `neotest-golang`
+
+### PHP
+
+- `intelephense` LSP (runs via Node.js, no PHP runtime required for LSP features)
+- Formatting via `pint` / `php-cs-fixer` (with LSP fallback when PHP CLI is unavailable)
+- Linting via `phpstan` and `phpcs` (when project `phpcs.xml*` is present)
+- Debugging via `php-debug-adapter` (Xdebug)
+- Testing via `neotest-phpunit`
+
+### Docker
+
+- `dockerls` for `Dockerfile` and `docker_compose_language_service` for `docker-compose*.y(a)ml` / `compose*.y(a)ml` (`yaml.docker-compose` filetype)
+- Linting via `hadolint`
+- Formatting for Docker Compose YAML via `prettierd` / `prettier`
+
+### SQL
+
+- `sqls` LSP (`sql`, `mysql`)
+- Formatting via `sql-formatter`
+- Linting via `sqlfluff` (automatically falls back to `--dialect=ansi` when no `.sqlfluff` config exists)
 
 ---
 
@@ -804,20 +831,24 @@ Formatting is handled by `conform.nvim`.
 
 Configured formatters include:
 
-| Filetype                | Formatter               |
-| ----------------------- | ----------------------- |
-| JavaScript / TypeScript | `prettierd`, `prettier` |
-| React / TSX / JSX       | `prettierd`, `prettier` |
-| HTML / CSS / SCSS       | `prettierd`, `prettier` |
-| JSON / YAML / Markdown  | `prettierd`, `prettier` |
-| Lua                     | `stylua`                |
-| Shell                   | `shfmt`                 |
-| Fish                    | `fish_indent`           |
-| Python                  | `ruff_format`           |
-| Rust                    | `rustfmt`               |
-| Java                    | LSP formatting          |
-| Kotlin                  | LSP formatting          |
-| Dart                    | `dart_format`           |
+| Filetype                         | Formatter                                 |
+| -------------------------------- | ----------------------------------------- |
+| JavaScript / TypeScript          | `prettierd`, `prettier`                   |
+| React / TSX / JSX                | `prettierd`, `prettier`                   |
+| HTML / Angular / CSS / SCSS      | `prettierd`, `prettier`                   |
+| JSON / YAML / Docker Compose / MD | `prettierd`, `prettier`                  |
+| Lua                              | `stylua`                                  |
+| Shell                            | `shfmt`                                   |
+| Fish                             | `fish_indent`                             |
+| Go                               | `goimports`, `gofumpt`                    |
+| Python                           | `ruff_organize_imports`, `ruff_format`    |
+| PHP                              | `pint`, `php_cs_fixer` (LSP fallback)     |
+| Rust                             | `rustfmt`                                 |
+| SQL                              | `sql_formatter`                           |
+| TOML                             | `tombi`                                   |
+| Java                             | LSP formatting                            |
+| Kotlin                           | LSP formatting                            |
+| Dart                             | `dart_format`                             |
 
 Manual format:
 
@@ -847,22 +878,29 @@ Generic LSP servers are configured under `lua/core/lsp/servers.lua`.
 
 Configured servers include:
 
-- Angular
-- Lua
-- JSON
-- CSS
-- Docker
-- Docker Compose
-- HTML
-- Kotlin
-- Markdown
-- Python
-- TailwindCSS
+- Angular (`angularls`)
+- Bash (`bashls`)
+- CSS (`cssls`)
+- Docker (`dockerls`)
+- Docker Compose (`docker_compose_language_service`)
+- Go (`gopls`)
+- HTML (`html`)
+- JSON (`jsonls` + SchemaStore)
+- Kotlin (`kotlin_language_server`)
+- Lua (`lua_ls`)
+- Markdown (`marksman`)
+- PHP (`intelephense`)
+- Python (`pyright` + `ruff`)
+- SQL (`sqls`)
+- TailwindCSS (`tailwindcss`)
+- TOML (`tombi`)
+- YAML (`yamlls` + SchemaStore)
 
-Rust and Java are intentionally handled separately:
+Rust, Java, and TypeScript are intentionally handled by dedicated plugins:
 
 - Rust: `rustaceanvim`
 - Java: `nvim-java`
+- TypeScript/JavaScript: `typescript-tools.nvim`
 
 This avoids duplicate LSP clients and keeps language-specific behavior isolated.
 
@@ -873,12 +911,20 @@ This avoids duplicate LSP clients and keeps language-specific behavior isolated.
 Common Mason-managed tools include:
 
 - `angular-language-server`
+- `bash-language-server`
 - `codelldb`
 - `debugpy`
+- `delve`
 - `docker-compose-language-service`
 - `dockerfile-language-server`
+- `eslint_d`
+- `gofumpt`
+- `goimports`
+- `golangci-lint`
 - `google-java-format`
+- `gopls`
 - `hadolint`
+- `intelephense`
 - `js-debug-adapter`
 - `json-lsp`
 - `kotlin-language-server`
@@ -886,14 +932,23 @@ Common Mason-managed tools include:
 - `lua-language-server`
 - `markdownlint-cli2`
 - `marksman`
+- `php-cs-fixer`
 - `php-debug-adapter`
+- `phpcs`
+- `phpstan`
 - `prettier`
 - `prettierd`
+- `pyright`
 - `ruff`
+- `rust-analyzer` (fallback when not provided by `rustup`; still managed by `rustaceanvim`)
+- `shellcheck`
 - `shfmt`
+- `sql-formatter`
+- `sqlfluff`
+- `sqls`
 - `stylua`
-
-Rust tools are managed by `rustup`, not Mason.
+- `tombi`
+- `yaml-language-server`
 
 ---
 
