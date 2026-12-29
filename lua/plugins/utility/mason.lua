@@ -30,6 +30,10 @@ return {
 				"shfmt",
 				"ruff",
 				"google-java-format",
+				"goimports",
+				"gofumpt",
+				"php-cs-fixer",
+				"sql-formatter",
 
 				-- Linters
 				"eslint_d",
@@ -37,12 +41,21 @@ return {
 				"hadolint",
 				"ktlint",
 				"markdownlint-cli2",
+				"golangci-lint",
+				"phpcs",
+				"phpstan",
+				"shellcheck",
+				"sqlfluff",
+
+				-- Language servers managed outside mason-lspconfig ensure_installed
+				"rust-analyzer",
 
 				-- Debuggers
 				"codelldb",
 				"js-debug-adapter",
 				"debugpy",
 				"php-debug-adapter",
+				"delve",
 			},
 			run_on_start = false,
 		},
