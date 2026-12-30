@@ -14,6 +14,7 @@ return {
 		},
 		words = { enabled = true },
 		lazygit = { enabled = true },
+		terminal = { enabled = true },
 		zen = {
 			enabled = true,
 			toggles = {

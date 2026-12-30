@@ -20,6 +20,7 @@ return {
 		},
 		spec = {
 			{ "<leader>a", group = "AI / Avante" },
+			{ "<leader>A", group = "Antigravity" },
 			{ "<leader>b", group = "Buffers" },
 			{ "<leader>c", group = "Code" },
 			{ "<leader>d", group = "Debug" },

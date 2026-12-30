@@ -51,6 +51,20 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 })
 
 -- =============================================================================
+-- AUTO-RELOAD EXTERNAL CHANGES
+-- =============================================================================
+
+vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
+	group = augroup("UserChecktime", { clear = true }),
+	desc = "Reload buffers changed externally by CLI agents or tools",
+	callback = function()
+		if vim.o.buftype ~= "nofile" then
+			vim.cmd("checktime")
+		end
+	end,
+})
+
+-- =============================================================================
 -- AUTO-RESIZE SPLITS
 -- =============================================================================
 
