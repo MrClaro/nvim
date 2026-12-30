@@ -55,6 +55,12 @@ return {
 	},
 	keys = {
 		{
+			"<M-a>",
+			"<cmd>Antigravity<cr>",
+			mode = { "n", "t" },
+			desc = "Antigravity: Toggle",
+		},
+		{
 			"<leader>At",
 			"<cmd>Antigravity<cr>",
 			desc = "Antigravity: Toggle",

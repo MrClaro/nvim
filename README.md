@@ -633,6 +633,7 @@ Inside Oil:
 
 | Key          | Mode       | Action                                 |
 | ------------ | ---------- | -------------------------------------- |
+| `<M-a>`      | Normal/Term | Toggle Antigravity terminal           |
 | `<leader>At` | Normal     | Toggle Antigravity terminal            |
 | `<leader>Af` | Normal     | Focus / hide Antigravity               |
 | `<leader>Ac` | Normal     | Continue last conversation             |
