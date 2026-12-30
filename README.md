@@ -13,7 +13,7 @@ This setup is designed for developers who want a fast, keyboard-driven IDE insid
 - Rust-first workflow with `rustaceanvim`, `rust-analyzer`, `clippy`, `rustfmt`, and `codelldb`
 - Full Debug Adapter Protocol setup for Rust, JavaScript/TypeScript, Python, Go, PHP, Lua, and Flutter/Dart
 - Integrated testing with `neotest` and async task runner with `overseer.nvim`
-- AI-assisted development with Avante, OpenCode, and Copilot via `blink.cmp`
+- AI-assisted development with Antigravity (`antigravity.nvim`), Avante, OpenCode, and Copilot via `blink.cmp`
 - Modern completion powered by `blink.cmp` with custom Angular Control Flow snippets
 - Treesitter-based syntax, indentation, context, and textobjects (`mini.ai`)
 - Git workflow with `snacks.lazygit`, `gitsigns`, `diffview`, `git-conflict`, and `advanced-git-search`
@@ -180,6 +180,7 @@ Install external tools:
 
 ### AI
 
+- `antigravity.nvim` (`agy` TUI multi-session tabs, `@` context mentions, native diff review, and MCP IDE bridge)
 - `avante.nvim`
 - `opencode.nvim`
 
@@ -627,6 +628,26 @@ Inside Oil:
 ---
 
 ## AI
+
+### Antigravity (`agy` TUI)
+
+| Key          | Mode       | Action                                 |
+| ------------ | ---------- | -------------------------------------- |
+| `<leader>At` | Normal     | Toggle Antigravity terminal            |
+| `<leader>Af` | Normal     | Focus / hide Antigravity               |
+| `<leader>Ac` | Normal     | Continue last conversation             |
+| `<leader>Ar` | Normal     | Resume conversation                    |
+| `<leader>Am` | Normal     | Select model (new session)             |
+| `<leader>An` | Normal     | New session tab                        |
+| `<leader>Al` | Normal     | List / switch sessions                 |
+| `<leader>Ab` | Normal     | Add current buffer to context          |
+| `<leader>As` | Visual     | Send selection as `@` mention          |
+| `<leader>As` | Oil/Picker | Add file from explorer                 |
+| `<leader>Aa` | Normal     | Accept proposed diff                   |
+| `<leader>Ad` | Normal     | Deny proposed diff                     |
+| `<leader>Ax` | Normal     | Close all sessions                     |
+
+Inside the Antigravity terminal (Normal mode): `H` / `L` or `[b` / `]b` switches session tabs. Run `:AntigravityMcpInstall` once to expose Neovim buffers, diagnostics, selection tracking, and native diffs to `agy` via MCP.
 
 ### Avante
 
