@@ -148,6 +148,12 @@ map("n", "<leader>wl", "<C-w>l", {
 
 map("n", "<C-h>", "<C-w>h", opts)
 map("n", "<C-l>", "<C-w>l", opts)
+map("t", "<C-h>", "<C-\\><C-n><C-w>h", {
+	desc = "Move to left window from terminal",
+})
+map("t", "<C-l>", "<C-\\><C-n><C-w>l", {
+	desc = "Move to right window from terminal",
+})
 
 map("n", "<Up>", "<cmd>resize -2<cr>", {
 	desc = "Resize window up",
