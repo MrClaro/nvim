@@ -1,6 +1,7 @@
 {
   "advanced-git-search.nvim": { "branch": "main", "commit": "cead1214709226bdef89093f0c58964fb65c81e8" },
   "alpha-nvim": { "branch": "main", "commit": "764cb9e230ac64c22074085a89dfc2b59ef42ea0" },
+  "antigravity.nvim": { "branch": "main", "commit": "283b6182b87f268cb0c304271b48b3f2879f2ab5" },
   "avante.nvim": { "branch": "main", "commit": "ca06d157279e658a3c585750dc1c92711b7bb1ba" },
   "blink-cmp-copilot": { "branch": "main", "commit": "439cff78780c033aa23cf061d7315314b347e3c1" },
   "blink-cmp-env": { "branch": "main", "commit": "6b147eca6fa5975d29f5508aff24e9a9acb6a1f5" },
